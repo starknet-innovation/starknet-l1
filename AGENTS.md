@@ -83,7 +83,9 @@ cargo deny check   # if installed; CI always runs it
 The prover workspace in `prover/` has its own toolchain, lockfile and `deny.toml`. When a change
 touches it, or a crate it uses by path, run the same commands from inside `prover/` as well, with
 `--run-ignored all` on nextest: its tests that prove are ignored by default because each takes
-minutes on a CI runner, so a pull request's CI skips them and only the merge queue runs them.
+minutes on a CI runner. For now CI skips them everywhere, the merge queue included, until a
+larger runner is ready (the `prover` job in `.github/workflows/ci.yml`), so the run before
+pushing is the only one they get.
 On a laptop the whole suite takes about two minutes.
 
 When a change touches a crate a running node is made of, or `scripts/`, also run the node:
