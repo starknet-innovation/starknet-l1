@@ -16,7 +16,7 @@ fresh one: Starky's of a commit with no new changes, and Bugbot's of a commit th
 since its last review, as after a rebase.
 
 Bugbot takes its instructions from `.cursor/BUGBOT.md`. Starky takes its from this file and
-from the `reliability-review` skill (`.claude/skills/reliability-review/SKILL.md`), and reads
+from the `reliability-review` skill (`.agents/skills/reliability-review/SKILL.md`), and reads
 both at the base of the PR under review, so a change to them takes effect for the PRs after
 it. Both reviewers are pointed at `docs/agents/RELIABILITY_CHECKLIST.md`.
 
@@ -87,7 +87,7 @@ minutes on a CI runner, so a pull request's CI skips them and only the merge que
 On a laptop the whole suite takes about two minutes.
 
 When a change touches a crate a running node is made of, or `scripts/`, also run the node:
-`scripts/verify-devnet.sh` (the `verify` skill, `.claude/skills/verify/SKILL.md`). It takes 10 to
+`scripts/verify-devnet.sh` (the `verify` skill, `.agents/skills/verify/SKILL.md`). It takes 10 to
 15 seconds after the build and reports the step that failed.
 
 Then read `docs/agents/RELIABILITY_CHECKLIST.md` against your diff and run the checks whose trigger
@@ -126,5 +126,5 @@ unpushed work is CI-verified.
 | `rust-toolchain.toml` | Pinned toolchain; CI installs from it. |
 | `deny.toml` | Supply-chain policy (advisories, licenses, sources). |
 | `.claude/rules/` | Testing and code-style rules. Read them before writing code. |
-| `.claude/skills/` | `verify`: how to smoke-test a change on a running network (`scripts/verify-devnet.sh`). `reliability-review`: what a reviewer, person or bot, checks on a change to this repository. |
+| `.agents/skills/` | The skills; `.claude/skills` is a symlink to this directory. `verify`: how to smoke-test a change on a running network (`scripts/verify-devnet.sh`). `reliability-review`: what a reviewer, person or bot, checks on a change to this repository. |
 | `.cursor/BUGBOT.md` | What the review bot prioritises. |
