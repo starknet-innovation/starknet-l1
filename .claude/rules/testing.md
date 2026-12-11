@@ -3,8 +3,9 @@
 - Every code change adds or updates tests, unless clearly not applicable (docs, CI config).
 - Never skip tests: no commented-out tests, and no `#[ignore]` but on a test of the prover
   workspace that proves, since each takes minutes on a CI runner. It carries
-  `#[ignore = "<why>"]`; pull requests skip it, the merge queue runs it, and so does its author
-  before pushing (`--run-ignored all`). Fix the root cause of a failure.
+  `#[ignore = "<why>"]`. For now CI skips it everywhere, the merge queue included, until a
+  larger runner is ready, so its author runs it before pushing (`--run-ignored all`). Fix the
+  root cause of a failure.
 - There are no "pre-existing" failures. A failing test blocks done until it is fixed or proven
   unrelated with evidence.
 - Crypto primitives implemented in this repo (KEMs, signatures, hashes, encodings) need
